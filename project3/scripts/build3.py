@@ -32,6 +32,7 @@ PILLS = [
     (42.44, [(39.96, 'spray', 'PENCUCI + PEWANGI', False), (41.68, 'coin', 'JIMAT GILA', False)]),
     (45.60, [(43.18, 'tag', 'HARGA MURAH', False)]),
 ]
+SEQ = []  # corner icon badges removed at user's request
 badges, tw = [], []
 for i, (ic, s, e, lab) in enumerate(SEQ):
     h = 196 if lab else 170
