@@ -26,8 +26,8 @@
       #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
 
       /* ---------- type ---------- */
-      .headline { font-family: "Anton"; font-size: 100px; line-height: 1.04; text-transform: uppercase; text-align: center;
-        -webkit-text-stroke: 10px #000; paint-order: stroke fill; letter-spacing: 1px;
+      .headline { font-family: "Anton"; font-size: 85px; line-height: 1.04; text-transform: uppercase; text-align: center;
+        -webkit-text-stroke: 9px #000; paint-order: stroke fill; letter-spacing: 1px;
         filter: drop-shadow(0 8px 0 rgba(0,0,0,.55)); }
       .sub { display: inline-block; font-family: "Anton"; font-size: 47px; line-height: 1.15; text-transform: uppercase;
         padding: 10px 26px 12px; color: #fff; box-shadow: 0 8px 0 rgba(0,0,0,.45); letter-spacing: 1px; }
@@ -38,11 +38,12 @@
       .y { color: var(--yellow); } .g { color: var(--green); } .p { color: var(--pink); }
       .center-x { position: absolute; left: 0; right: 0; text-align: center; }
 
-      .pill { display: inline-flex; align-items: center; gap: 18px; font-family: "Montserrat"; font-weight: 900; font-size: 47px;
-        text-transform: uppercase; padding: 12px 34px 12px 14px; border-radius: 999px; background: #fff; color: #111;
+      .pill { display: inline-flex; align-items: center; gap: 18px; font-family: "Montserrat"; font-weight: 900; font-size: 40px;
+        text-transform: uppercase; padding: 10px 28px 10px 12px; border-radius: 999px; background: #fff; color: #111;
         box-shadow: 0 8px 0 rgba(0,0,0,.4); }
-      .pill .ic { width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; background: var(--green); flex: none; }
-      .pill .ic svg { width: 44px; height: 44px; }
+      .pill .ic { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--green); flex: none; }
+      .pill .ic svg { width: 38px; height: 38px; }
+      .pill-row { position: absolute; left: 40px; right: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 16px; }
       .pill.warn { background: var(--red); color: #fff; }
       .pill.warn .ic { background: #fff; }
 
@@ -53,9 +54,9 @@
       .card-img { position: absolute; border: 8px solid #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.55); background: #fff; }
       .card-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-      .cta-card { position: absolute; left: 90px; right: 90px; top: 760px; background: #fff; border-radius: 34px; padding: 40px 30px 46px;
+      .cta-card { position: absolute; left: 150px; right: 150px; top: 800px; background: #fff; border-radius: 34px; padding: 40px 30px 46px;
         text-align: center; box-shadow: 0 16px 0 var(--pink), 0 26px 50px rgba(0,0,0,.5); }
-      .cta-card .big { font-family: "Anton"; font-size: 96px; line-height: 1.02; color: #111; text-transform: uppercase; }
+      .cta-card .big { font-family: "Anton"; font-size: 70px; line-height: 1.02; color: #111; text-transform: uppercase; }
       .cta-card .big .p { color: var(--pink); }
 
       /* ---------- captions ---------- */
@@ -120,12 +121,12 @@
             <path class="st" d="M120 200 C100 165 140 140 120 105 C100 70 140 50 120 15"/>
             <path class="st" d="M190 200 C170 170 210 150 190 120 C170 90 210 70 190 40"/>
           </svg>
-          <div id="g3-p1" class="pill warn" style="position:absolute;left:70px;top:250px">
+          <div class="pill-row" style="top:250px"><div id="g3-p1" class="pill warn">
             <span class="ic"><svg viewBox="0 0 100 100"><path d="M50 10 L94 88 H6 Z" fill="#ff3b30" stroke="#000" stroke-width="6" stroke-linejoin="round"/><rect x="45" y="36" width="10" height="28" fill="#fff"/><rect x="45" y="70" width="10" height="10" fill="#fff"/></svg></span>
             <span>BAU KEPAM!</span></div>
-          <div id="g3-p2" class="pill warn" style="position:absolute;left:70px;top:380px">
+          <div id="g3-p2" class="pill warn">
             <span class="ic"><svg viewBox="0 0 100 100"><path d="M50 10 L94 88 H6 Z" fill="#ff3b30" stroke="#000" stroke-width="6" stroke-linejoin="round"/><rect x="45" y="36" width="10" height="28" fill="#fff"/><rect x="45" y="70" width="10" height="10" fill="#fff"/></svg></span>
-            <span>HARI KE-2: HAPAK!</span></div>
+            <span>HARI KE-2: HAPAK!</span></div></div>
         </div>
 
         <!-- G4 1-2 PUMP -->
@@ -168,11 +169,11 @@
         <!-- G8 BOLEH SPRAY DEKAT -->
         <div id="g8" class="clip" data-start="25.90" data-duration="5.50">
           <div class="center-x" style="top:230px"><div id="g8-t" class="sub pink">BOLEH SPRAY DEKAT:</div></div>
-          <div id="g8-p0" class="pill" style="position:absolute;left:70px;top:350px"><span class="ic"><svg viewBox="0 0 100 100"><path d="M6 70 L10 40 L34 44 Q46 58 62 56 L88 62 Q96 66 94 76 L94 82 H6 Z" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round"/><line x1="6" y1="72" x2="94" y2="72" stroke="#000" stroke-width="5"/></svg></span><span>✓ KASUT</span></div>
-          <div id="g8-p1" class="pill" style="position:absolute;left:70px;top:472px"><span class="ic"><svg viewBox="0 0 100 100"><path d="M34 8 H62 V56 L80 70 Q92 82 80 92 Q70 98 58 88 L34 66 Z" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round"/><line x1="34" y1="22" x2="62" y2="22" stroke="#000" stroke-width="5"/></svg></span><span>✓ STOKIN</span></div>
-          <div id="g8-p2" class="pill" style="position:absolute;left:70px;top:594px"><span class="ic"><svg viewBox="0 0 100 100"><path d="M16 64 Q16 24 50 24 Q84 24 84 64 Z" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round"/><path d="M50 64 H96 Q96 76 80 76 H16 Q8 76 8 70 Z" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round"/></svg></span><span>✓ TOPI</span></div>
-          <div id="g8-p3" class="pill" style="position:absolute;left:70px;top:716px"><span class="ic"><svg viewBox="0 0 100 100"><rect x="12" y="34" width="76" height="56" rx="10" fill="#fff" stroke="#000" stroke-width="6"/><path d="M34 34 V22 Q34 14 42 14 H58 Q66 14 66 22 V34" fill="none" stroke="#000" stroke-width="6"/></svg></span><span>✓ BEG</span></div>
-          <div id="g8-p4" class="pill" style="position:absolute;left:70px;top:838px"><span class="ic"><svg viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" rx="6" fill="#fff" stroke="#000" stroke-width="6"/><line x1="10" y1="38" x2="90" y2="38" stroke="#000" stroke-width="5"/><line x1="10" y1="64" x2="90" y2="64" stroke="#000" stroke-width="5"/><rect x="20" y="24" width="24" height="10" fill="#000"/><rect x="54" y="50" width="24" height="10" fill="#000"/><rect x="24" y="76" width="24" height="10" fill="#000"/></svg></span><span>✓ RAK KASUT</span></div>
+          <div class="pill-row" style="top:340px"><div id="g8-p0" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><path d="M6 70 L10 40 L34 44 Q46 58 62 56 L88 62 Q96 66 94 76 L94 82 H6 Z" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round"/><line x1="6" y1="72" x2="94" y2="72" stroke="#000" stroke-width="5"/></svg></span><span>✓ KASUT</span></div>
+          <div id="g8-p1" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><path d="M34 8 H62 V56 L80 70 Q92 82 80 92 Q70 98 58 88 L34 66 Z" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round"/><line x1="34" y1="22" x2="62" y2="22" stroke="#000" stroke-width="5"/></svg></span><span>✓ STOKIN</span></div>
+          <div id="g8-p2" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><path d="M16 64 Q16 24 50 24 Q84 24 84 64 Z" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round"/><path d="M50 64 H96 Q96 76 80 76 H16 Q8 76 8 70 Z" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round"/></svg></span><span>✓ TOPI</span></div>
+          <div id="g8-p3" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><rect x="12" y="34" width="76" height="56" rx="10" fill="#fff" stroke="#000" stroke-width="6"/><path d="M34 34 V22 Q34 14 42 14 H58 Q66 14 66 22 V34" fill="none" stroke="#000" stroke-width="6"/></svg></span><span>✓ BEG</span></div>
+          <div id="g8-p4" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" rx="6" fill="#fff" stroke="#000" stroke-width="6"/><line x1="10" y1="38" x2="90" y2="38" stroke="#000" stroke-width="5"/><line x1="10" y1="64" x2="90" y2="64" stroke="#000" stroke-width="5"/><rect x="20" y="24" width="24" height="10" fill="#000"/><rect x="54" y="50" width="24" height="10" fill="#000"/><rect x="24" y="76" width="24" height="10" fill="#000"/></svg></span><span>✓ RAK KASUT</span></div></div>
         </div>
 
         <!-- G9 HARGA MURAH + SET -->
@@ -191,8 +192,8 @@
             <span class="ic"><svg viewBox="0 0 100 100"><path d="M50 10 L94 88 H6 Z" fill="#ff3b30" stroke="#000" stroke-width="6" stroke-linejoin="round"/><rect x="45" y="36" width="10" height="28" fill="#fff"/><rect x="45" y="70" width="10" height="10" fill="#fff"/></svg></span>
             <span>SEBELUM HARGA NAIK!</span></div></div>
           <div id="g10-card" class="cta-card"><div class="big">CHECK OUT<br/><span class="p">SEKARANG!</span></div></div>
-          <div class="center-x" style="top:1250px"><div id="g10-pill" class="sub yellow" style="font-size:47px">LINK BAWAH NI</div></div>
-          <svg id="g10-arrow" style="position:absolute;left:470px;top:1340px;width:140px;height:150px" viewBox="0 0 100 110">
+          <div class="center-x" style="top:1250px;right:240px"><div id="g10-pill" class="sub yellow" style="font-size:47px">LINK BAWAH NI</div></div>
+          <svg id="g10-arrow" style="position:absolute;left:350px;top:1340px;width:140px;height:150px" viewBox="0 0 100 110">
             <path d="M35 6 H65 V58 H90 L50 104 L10 58 H35 Z" fill="#ffd400" stroke="#000" stroke-width="6" stroke-linejoin="round"/>
           </svg>
         </div>
@@ -296,8 +297,8 @@
       // G3
       tl.fromTo("#g3-stink .st", { opacity: 0, y: 40 }, { opacity: 0.95, y: 0, duration: 0.45, stagger: 0.12, ease: "power2.out" }, 7.75);
       tl.to("#g3-stink .st", { y: -25, duration: 0.8, yoyo: true, repeat: 3, ease: "sine.inOut", stagger: 0.15 }, 8.25);
-      popIn("#g3-p1", 8.22, { x: -300 });
-      popIn("#g3-p2", 10.30, { x: -300 });
+      popIn("#g3-p1", 8.22);
+      popIn("#g3-p2", 10.30);
       tl.to("#g3-p2", { rotation: -2, duration: 0.08, yoyo: true, repeat: 5 }, 10.62);
       out("#g3-p1, #g3-p2, #g3-stink", 11.30);
 
@@ -329,11 +330,11 @@
 
       // G8 pills one-by-one
       popIn("#g8-t", 25.98);
-      popIn("#g8-p0", 26.80, { x: -500 });
-      popIn("#g8-p1", 27.58, { x: -500 });
-      popIn("#g8-p2", 28.69, { x: -500 });
-      popIn("#g8-p3", 29.58, { x: -500 });
-      popIn("#g8-p4", 30.48, { x: -500 });
+      popIn("#g8-p0", 26.80);
+      popIn("#g8-p1", 27.58);
+      popIn("#g8-p2", 28.69);
+      popIn("#g8-p3", 29.58);
+      popIn("#g8-p4", 30.48);
       out("#g8 .center-x, #g8 .pill", 31.28);
 
       // G9

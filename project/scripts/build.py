@@ -35,8 +35,8 @@ ic={
  'RAK KASUT':'<rect x="10" y="10" width="80" height="80" rx="6" fill="#fff" stroke="#000" stroke-width="6"/><line x1="10" y1="38" x2="90" y2="38" stroke="#000" stroke-width="5"/><line x1="10" y1="64" x2="90" y2="64" stroke="#000" stroke-width="5"/><rect x="20" y="24" width="24" height="10" fill="#000"/><rect x="54" y="50" width="24" height="10" fill="#000"/><rect x="24" y="76" width="24" height="10" fill="#000"/>',
 }
 items=[('KASUT',26.84),('STOKIN',27.62),('TOPI',28.73),('BEG',29.62),('RAK KASUT',30.52)]
-pills="\n          ".join(f'<div id="g8-p{i}" class="pill" style="position:absolute;left:70px;top:{350+i*122}px"><span class="ic"><svg viewBox="0 0 100 100">{ic[n]}</svg></span><span>✓ {n}</span></div>' for i,(n,t) in enumerate(items))
-tw="\n      ".join(f'popIn("#g8-p{i}", {t-0.04:.2f}, {{ x: -500 }});' for i,(n,t) in enumerate(items))
+pills="\n          ".join(f'<div id="g8-p{i}" class="pill"><span class="ic"><svg viewBox="0 0 100 100">{ic[n]}</svg></span><span>✓ {n}</span></div>' for i,(n,t) in enumerate(items))
+tw="\n      ".join(f'popIn("#g8-p{i}", {t-0.04:.2f});' for i,(n,t) in enumerate(items))
 h=open(sys.argv[3]).read()
 for k,v in {'__VIDEOS__':videos,'__AUDIO__':audio,'__FAMILY__':family,'__PILLS__':pills,'__PILLTWEENS__':tw,
             '__CUTS__':json.dumps(cuts),'__CAPS__':json.dumps(caps,ensure_ascii=False),'__TOTAL__':str(TOTAL),'__CTADUR__':f"{TOTAL-35.95:.2f}"}.items():
