@@ -139,13 +139,13 @@
         <div id="g6" class="clip" data-start="16.90" data-duration="5.55">
           <div id="g6-r1" class="edu-row" style="top:240px"><div class="badge">1</div><div class="sub green">WANGI ✓</div></div>
           <div id="g6-r2" class="edu-row" style="top:370px"><div class="badge">2</div><div class="sub green">BAKTERIA BERKURANG ✓</div></div>
-          <div id="g6-shield" class="card-img" style="left:640px;top:560px;width:330px;height:407px"><img src="assets/img/shield.png" alt=""/></div>
+          <div id="g6-shield" class="card-img" style="left:830px;top:50px;width:200px;height:247px;border-width:5px;border-radius:18px"><img src="assets/img/shield.png" alt=""/></div>
         </div>
 
         <!-- G7 2-3 BULAN -->
         <div id="g7" class="clip" data-start="22.45" data-duration="3.45">
           <div class="center-x" style="top:230px"><div id="g7-sub" class="sub green">1 BOTOL BOLEH TAHAN</div></div>
-          <div id="g7-cal" style="position:absolute;left:315px;top:350px;width:450px;height:400px">
+          <div style="position:absolute;right:50px;top:70px;width:450px;height:400px;transform:scale(0.46);transform-origin:100% 0%"><div id="g7-cal" style="position:absolute;left:0;top:0;width:450px;height:400px">
             <div style="position:absolute;inset:0;background:#fff;border-radius:30px;border:7px solid #000;box-shadow:0 12px 0 rgba(0,0,0,.45);overflow:hidden">
               <div style="height:96px;background:var(--pink);border-bottom:7px solid #000"></div>
               <div style="position:absolute;left:0;right:0;top:110px;text-align:center;font-family:Anton;font-size:100px;line-height:1.1;color:#111">2-3</div>
@@ -153,8 +153,8 @@
             </div>
             <div style="position:absolute;left:90px;top:-26px;width:26px;height:70px;border-radius:13px;background:#222;border:5px solid #000"></div>
             <div style="position:absolute;right:90px;top:-26px;width:26px;height:70px;border-radius:13px;background:#222;border:5px solid #000"></div>
-          </div>
-          <div id="g7-stamp" style="position:absolute;left:640px;top:690px;transform:rotate(-10deg)"><div class="sub yellow" style="font-size:47px;border:5px solid #000">JIMAT GILA!</div></div>
+          </div></div>
+          <div id="g7-stamp" style="position:absolute;left:390px;top:340px;transform:rotate(-10deg)"><div class="sub yellow" style="font-size:47px;border:5px solid #000">JIMAT GILA!</div></div>
         </div>
 
         <!-- G8 BOLEH SPRAY DEKAT -->
@@ -261,7 +261,7 @@
       // G6
       popIn("#g6-r1", 18.95, { x: -400 });
       popIn("#g6-r2", 20.15, { x: -400 });
-      tl.fromTo("#g6-shield", { y: 600, rotation: 14, opacity: 0 }, { y: 0, rotation: 4, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 20.55);
+      tl.fromTo("#g6-shield", { scale: 0, rotation: 20, opacity: 0 }, { scale: 1, rotation: 4, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 20.55);
       tl.to("#g6-shield", { rotation: -2, duration: 0.9, yoyo: true, repeat: 1, ease: "sine.inOut" }, 21.0);
       out("#g6-r1, #g6-r2, #g6-shield", 22.30);
 
