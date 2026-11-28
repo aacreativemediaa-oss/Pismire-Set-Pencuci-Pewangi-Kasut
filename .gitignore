@@ -2,3 +2,4 @@ project/assets/clips/
 project/assets/vo.wav
 project/node_modules/
 project/.hyperframes/
+output/*.mp4

@@ -23,6 +23,8 @@ sfx=[(0.00,'impact',0.30),(0.30,'whoosh',0.16),(0.45,'swoosh',0.14),
      (35.95,'impact',0.22),(36.02,'zap',0.12),(37.25,'impact',0.28),(37.95,'ding',0.18),(38.15,'tick',0.2)]
 aud=['<audio id="vo" src="assets/vo.wav" data-start="0" data-duration="38.89" data-volume="1"></audio>']
 for i,(t,n,v) in enumerate(sfx):
+    VOL={'impact':0.035,'riser':0.04,'chaching':0.09,'pop':0.11,'whoosh':0.07,'swoosh':0.07,'ding':0.07,'zap':0.05,'spray':0.06,'tick':0.1}
+    v=VOL[n]
     aud.append(f'<audio id="sfx{i:02d}" src="assets/sfx/{n}.wav" data-start="{t}" data-duration="{dur[n]}" data-volume="{v}"></audio>')
 audio="\n      ".join(aud)
 fam_colors=['#ff2e7e','#ffd400','#c6ff00','#ff8a00']; fam_sizes=[130,120,96,86]
