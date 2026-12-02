@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+      :root { --pink: #ff2e7e; --green: #c6ff00; --yellow: #ffd400; --red: #ff3b30; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Anton", sans-serif; color: #fff; }
+      .clip { position: absolute; inset: 0; }
+      video.main { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+      /* small icon badge, top-right corner */
+      .badge-ic { position: absolute; right: 50px; top: 70px; width: 170px; height: 170px; background: #fff; border: 6px solid #000;
+        border-radius: 30px; box-shadow: 0 10px 0 rgba(0,0,0,.45); display: flex; flex-direction: column; align-items: center;
+        justify-content: center; opacity: 0; transform-origin: 50% 50%; }
+      .badge-ic svg { width: 118px; height: 118px; }
+      .badge-ic .blab { font-family: "Montserrat"; font-weight: 900; font-size: 19px; color: #111; margin-top: -4px; letter-spacing: .5px; }
+
+      /* CTA: beg kuning + arrow */
+      #cta { position: absolute; left: 0; right: 0; top: 1500px; display: flex; flex-direction: column; align-items: center; opacity: 0; }
+      #cta svg.bagc { width: 150px; height: 150px; }
+      #cta svg.arr { width: 90px; height: 100px; margin-top: 4px; }
+
+
+      .headline { font-family: "Anton"; font-size: 72px; line-height: 1.04; text-transform: uppercase; text-align: center;
+        -webkit-text-stroke: 8px #000; paint-order: stroke fill; letter-spacing: 1px; filter: drop-shadow(0 8px 0 rgba(0,0,0,.55)); }
+      .sub { display: inline-block; font-family: "Anton"; font-size: 40px; line-height: 1.15; text-transform: uppercase;
+        padding: 10px 26px 12px; color: #fff; background: var(--pink); box-shadow: 0 8px 0 rgba(0,0,0,.45); letter-spacing: 1px; }
+      .y { color: var(--yellow); }
+      .center-x { position: absolute; left: 0; right: 0; text-align: center; }
+      #hook { opacity: 1; }
+      .pill-row { position: absolute; left: 40px; right: 40px; top: 230px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 14px; }
+      .pill { display: inline-flex; align-items: center; gap: 14px; font-family: "Montserrat"; font-weight: 900; font-size: 35px;
+        text-transform: uppercase; padding: 7px 22px 7px 8px; border-radius: 999px; background: #fff; color: #111;
+        box-shadow: 0 8px 0 rgba(0,0,0,.4); opacity: 0; }
+      .pill .ic { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: var(--green); flex: none; border: 4px solid #000; }
+      .pill .ic svg { width: 34px; height: 34px; }
+      .pill.red { background: var(--red); color: #fff; }
+      .pill.red .ic { background: #fff; }
+      #linkpill { position: absolute; left: 0; right: 480px; top: 1250px; text-align: center; opacity: 0; }
+      #linkpill .sub { background: var(--yellow); color: #000; }
+      #linkarr { position: absolute; left: 230px; top: 1340px; width: 140px; height: 150px; opacity: 0; }
+      /* captions */
+      #captions { position: absolute; left: 60px; right: 60px; top: 1360px; height: 120px; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-family: "Anton"; font-size: 40px; line-height: 1.2;
+        text-transform: uppercase; letter-spacing: 1px; color: #fff; -webkit-text-stroke: 7px #000; paint-order: stroke fill;
+        filter: drop-shadow(0 4px 0 rgba(0,0,0,.6)); opacity: 0; }
+      .cap span { display: inline-block; margin: 0 7px; }
+      .cap span.k { color: var(--green); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="__TOTAL__" data-width="1080" data-height="1920" data-fps="60">
+      <video id="vmain" class="main clip" src="assets/main.mp4" data-start="0" data-duration="__TOTAL__" data-media-start="0" data-has-audio="true" data-volume="1" playsinline></video>
+
+      <div id="badges">
+        __BADGES__
+      </div>
+
+
+      <div id="hook">
+        <div class="center-x" style="top:230px">
+          <div id="h1" class="headline">ANAK SEKOLAH</div>
+          <div id="h2" class="headline"><span class="y">ASRAMA?</span></div>
+        </div>
+        <div class="center-x" style="top:410px"><div id="hsub" class="sub">MAK AYAH, JANGAN LUPA BEKALKAN PENCUCI NI!</div></div>
+      </div>
+      __PILLROWS__
+      <div id="linkpill"><div class="sub">TEKAN BEG KUNING</div></div>
+      <svg id="linkarr" viewBox="0 0 100 110"><path d="M35 6 H65 V58 H90 L50 104 L10 58 H35 Z" fill="#ffd400" stroke="#000" stroke-width="6" stroke-linejoin="round"/></svg>
+      <div id="cta" style="display:none">
+        <svg class="bagc" viewBox="0 0 100 100">
+          <path d="M18 34 H82 L88 92 H12 Z" fill="#ffd400" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M34 34 V26 Q34 12 50 12 Q66 12 66 26 V34" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="34" cy="46" r="4" fill="#000"/><circle cx="66" cy="46" r="4" fill="#000"/>
+        </svg>
+        <svg class="arr" viewBox="0 0 100 110"><path d="M35 6 H65 V58 H90 L50 104 L10 58 H35 Z" fill="#ffd400" stroke="#000" stroke-width="6" stroke-linejoin="round"/></svg>
+      </div>
+
+      <div id="captions"></div>
+
+      __AUDIO__
+    </div>
+    <script>
+      const CAPS = __CAPS__;
+      const tl = gsap.timeline({ paused: true });
+
+      __BADGETWEENS__
+
+
+      // HOOK: visible on frame 1, impact + shake
+      tl.fromTo("#h1", { scale: 1.35 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 0);
+      tl.fromTo("#h2", { scale: 1.5 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.12);
+      [[1,-1],[-1,0.6],[0.8,1],[-0.6,-0.8],[0.4,0.5],[0,0]].forEach((p, i) => tl.to("#hook", { x: p[0]*14, y: p[1]*14, duration: 0.045, ease: "none" }, i*0.045));
+      tl.fromTo("#hsub", { x: -1100 }, { x: 0, duration: 0.35, ease: "power3.out" }, 1.84);
+      tl.to("#hsub", { scale: 1.05, duration: 0.2, yoyo: true, repeat: 3, ease: "sine.inOut" }, 2.3);
+      tl.to("#hook", { opacity: 0, scale: 0.9, duration: 0.15 }, 4.05);
+      __PILLTWEENS__
+      tl.fromTo("#linkpill", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 46.30);
+      tl.fromTo("#linkarr", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.25 }, 46.50);
+      tl.to("#linkarr", { y: 30, duration: 0.3, yoyo: true, repeat: 9, ease: "sine.inOut" }, 46.75);
+      // CTA bag + bouncing arrow (51.10 "beg kuning kat bawah ni")
+      
+
+      // captions: 2-3 words, active word yellow, keywords neon green
+      const capRoot = document.getElementById("captions");
+      CAPS.forEach((g) => {
+        const div = document.createElement("div");
+        div.className = "cap";
+        g.w.forEach((w) => { const sp = document.createElement("span"); sp.textContent = w.t; if (w.k) sp.className = "k"; div.appendChild(sp); });
+        capRoot.appendChild(div);
+        tl.fromTo(div, { opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, g.s);
+        tl.set(div, { opacity: 0 }, g.e);
+        const spans = div.querySelectorAll("span");
+        g.w.forEach((w, i) => {
+          if (w.k) { tl.fromTo(spans[i], { scale: 1 }, { scale: 1.14, duration: 0.1, yoyo: true, repeat: 1 }, w.s); return; }
+          tl.set(spans[i], { color: "#ffd400" }, w.s);
+          const nx = i + 1 < g.w.length ? g.w[i + 1].s : g.e;
+          tl.set(spans[i], { color: "#ffffff" }, nx);
+        });
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
