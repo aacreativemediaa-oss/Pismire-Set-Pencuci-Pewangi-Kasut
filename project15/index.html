@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+      :root { --pink: #ff2e7e; --green: #c6ff00; --yellow: #ffd400; --red: #ff3b30; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Anton", sans-serif; color: #fff; }
+      .clip { position: absolute; inset: 0; }
+      video.main { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+      /* small icon badge, top-right corner */
+      .badge-ic { position: absolute; right: 50px; top: 70px; width: 170px; height: 170px; background: #fff; border: 6px solid #000;
+        border-radius: 30px; box-shadow: 0 10px 0 rgba(0,0,0,.45); display: flex; flex-direction: column; align-items: center;
+        justify-content: center; opacity: 0; transform-origin: 50% 50%; }
+      .badge-ic svg { width: 118px; height: 118px; }
+      .badge-ic .blab { font-family: "Montserrat"; font-weight: 900; font-size: 19px; color: #111; margin-top: -4px; letter-spacing: .5px; }
+
+      /* CTA: beg kuning + arrow */
+      #cta { position: absolute; left: 0; right: 0; top: 1500px; display: flex; flex-direction: column; align-items: center; opacity: 0; }
+      #cta svg.bagc { width: 150px; height: 150px; }
+      #cta svg.arr { width: 90px; height: 100px; margin-top: 4px; }
+
+
+      .headline { font-family: "Anton"; font-size: 72px; line-height: 1.04; text-transform: uppercase; text-align: center;
+        -webkit-text-stroke: 8px #000; paint-order: stroke fill; letter-spacing: 1px; filter: drop-shadow(0 8px 0 rgba(0,0,0,.55)); }
+      .sub { display: inline-block; font-family: "Anton"; font-size: 40px; line-height: 1.15; text-transform: uppercase;
+        padding: 10px 26px 12px; color: #fff; background: var(--pink); box-shadow: 0 8px 0 rgba(0,0,0,.45); letter-spacing: 1px; }
+      .y { color: var(--yellow); }
+      .center-x { position: absolute; left: 0; right: 0; text-align: center; }
+      #hook { opacity: 1; }
+      .pill-row { position: absolute; left: 40px; right: 40px; top: 460px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 14px; }
+      .pill { display: inline-flex; align-items: center; gap: 14px; font-family: "Montserrat"; font-weight: 900; font-size: 35px;
+        text-transform: uppercase; padding: 7px 22px 7px 8px; border-radius: 999px; background: #fff; color: #111;
+        box-shadow: 0 8px 0 rgba(0,0,0,.4); opacity: 0; }
+      .pill .ic { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: var(--green); flex: none; border: 4px solid #000; }
+      .pill .ic svg { width: 34px; height: 34px; }
+      .pill.red { background: var(--red); color: #fff; }
+      .pill.red .ic { background: #fff; }
+      #linkpill { position: absolute; left: 0; right: 480px; top: 1250px; text-align: center; opacity: 0; }
+      #linkpill .sub { background: var(--yellow); color: #000; }
+      #linkarr { position: absolute; left: 230px; top: 1340px; width: 140px; height: 150px; opacity: 0; }
+      /* captions */
+      #captions { position: absolute; left: 60px; right: 60px; top: 1360px; height: 120px; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-family: "Anton"; font-size: 40px; line-height: 1.2;
+        text-transform: uppercase; letter-spacing: 1px; color: #fff; -webkit-text-stroke: 7px #000; paint-order: stroke fill;
+        filter: drop-shadow(0 4px 0 rgba(0,0,0,.6)); opacity: 0; }
+      .cap span { display: inline-block; margin: 0 7px; }
+      .cap span.k { color: var(--green); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="45.56" data-width="1080" data-height="1920" data-fps="60">
+      <video id="vmain" class="main clip" src="assets/main.mp4" data-start="0" data-duration="45.56" data-media-start="0" data-has-audio="true" data-volume="1" playsinline></video>
+
+      <div id="badges">
+        
+      </div>
+
+
+      <div id="hook">
+        <div class="center-x" style="top:230px">
+          <div id="h1" class="headline">BAU KEPAM SAMPAI</div>
+          <div id="h2" class="headline"><span class="y">ORANG SEBELAH NAK MUNTAH?</span></div>
+        </div>
+        <div class="center-x" style="top:410px"><div id="hsub" class="sub">SPRAY 1 PUMP JE, TERUS WANGI!</div></div>
+      </div>
+      <div class="pill-row" id="row0"><div id="p0_0" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><path d="M40 10 L47 33 L70 40 L47 47 L40 70 L33 47 L10 40 L33 33 Z" fill="#ffd400" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M74 54 L78 66 L90 70 L78 74 L74 86 L70 74 L58 70 L70 66 Z" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span>BUKAN SETAKAT WANGI</span></div><div id="p0_1" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><path d="M50 6 L88 20 V48 Q88 76 50 94 Q12 76 12 48 V20 Z" fill="#3ccf4e" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 50 L45 63 L70 36" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>STERILIZE BAKTERIA PUNCA BAU</span></div></div>
+      <div class="pill-row" id="row1"><div id="p1_0" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><rect x="12" y="18" width="76" height="72" rx="10" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 28 Q12 18 22 18 H78 Q88 18 88 28 V40 H12 Z" fill="#ff2e7e" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><line x1="32" y1="10" x2="32" y2="26" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><line x1="68" y1="10" x2="68" y2="26" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><text x="50" y="78" text-anchor="middle" font-family="Anton" font-size="34" fill="#111">2-3</text></svg></span><span>SPRAY SETIAP 2-3 HARI</span></div></div>
+      <div class="pill-row" id="row2"><div id="p2_0" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><path d="M6 66 L10 34 L34 38 Q46 52 62 50 L88 56 Q96 60 94 72 V80 H6 Z" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><line x1="6" y1="70" x2="94" y2="70" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 42 L44 36 M42 48 L50 42" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span>BANYAK BERJALAN</span></div><div id="p2_1" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><path d="M30 46 L46 14 Q58 14 56 30 L54 40 H80 Q90 42 86 54 L78 82 Q76 88 68 88 H30 Z" fill="#ffd400" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="10" y="44" width="20" height="46" rx="4" fill="#ff2e7e" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span>AKTIF BERSUKAN</span></div><div id="p2_2" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><path d="M22 52 L42 72 L80 30" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>WAJIB ADA DI RUMAH</span></div></div>
+      <div class="pill-row" id="row3"><div id="p3_0" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><path d="M22 52 L42 72 L80 30" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>SHARE SATU FAMILY</span></div></div>
+      <div class="pill-row" id="row4"><div id="p4_0" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><path d="M6 66 L10 34 L34 38 Q46 52 62 50 L88 56 Q96 60 94 72 V80 H6 Z" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><line x1="6" y1="70" x2="94" y2="70" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 42 L44 36 M42 48 L50 42" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span>KASUT</span></div><div id="p4_1" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><path d="M6 40 L50 20 L94 40 L50 60 Z" fill="#222" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 50 V70 Q50 84 76 70 V50" fill="#222" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M80 44 V70" stroke="#ffd400" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="74" r="6" fill="#ffd400" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span>TOPI</span></div><div id="p4_2" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><path d="M6 40 L50 20 L94 40 L50 60 Z" fill="#222" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 50 V70 Q50 84 76 70 V50" fill="#222" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M80 44 V70" stroke="#ffd400" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="74" r="6" fill="#ffd400" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span>HELMET</span></div><div id="p4_3" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><rect x="16" y="22" width="68" height="70" fill="#ffd400" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 26 L50 6 L90 26 Z" fill="#ff2e7e" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="26" y="34" width="12" height="12" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="26" y="54" width="12" height="12" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="44" y="34" width="12" height="12" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="44" y="54" width="12" height="12" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="62" y="34" width="12" height="12" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="62" y="54" width="12" height="12" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="42" y="72" width="16" height="20" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span>RAK KASUT</span></div><div id="p4_4" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><path d="M22 52 L42 72 L80 30" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>TONG SAMPAH</span></div></div>
+      <div class="pill-row" id="row5"><div id="p5_0" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="#ffd400" stroke="#000" stroke-width="5"/><circle cx="50" cy="50" r="27" fill="none" stroke="#000" stroke-width="4"/><text x="50" y="62" text-anchor="middle" font-family="Anton" font-size="32" fill="#111">RM</text></svg></span><span>LEBIH JIMAT + SET PENCUCI</span></div><div id="p5_1" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><path d="M22 52 L42 72 L80 30" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>CUCI BILA-BILA MASA</span></div><div id="p5_2" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><circle cx="38" cy="58" r="24" fill="#bfe9ff" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="68" cy="40" r="16" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70" cy="74" r="11" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="30" cy="22" r="9" fill="#bfe9ff" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 50 Q32 42 40 42" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></span><span>BUIH TEBAL</span></div><div id="p5_3" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><rect x="10" y="40" width="54" height="20" rx="10" fill="#2a9df4" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="58" y="30" width="32" height="40" rx="6" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><line x1="64" y1="70" x2="64" y2="88" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><line x1="72" y1="70" x2="72" y2="88" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><line x1="80" y1="70" x2="80" y2="88" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><line x1="88" y1="70" x2="88" y2="88" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span>+ BERUS</span></div></div>
+      <div class="pill-row" id="row6"><div id="p6_0" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><path d="M50 8 H88 V46 L46 88 L10 52 Z" fill="#ffd400" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="72" cy="24" r="6" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><text x="46" y="62" text-anchor="middle" font-family="Anton" font-size="30" fill="#111" transform="rotate(-45 46 52)">%</text></svg></span><span>PROMO HUJUNG TAHUN</span></div><div id="p6_1" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="#ffd400" stroke="#000" stroke-width="5"/><circle cx="50" cy="50" r="27" fill="none" stroke="#000" stroke-width="4"/><text x="50" y="62" text-anchor="middle" font-family="Anton" font-size="32" fill="#111">RM</text></svg></span><span>MURAH SANGAT</span></div><div id="p6_2" class="pill red"><span class="ic"><svg viewBox="0 0 100 100"><path d="M50 10 L94 88 H6 Z" fill="#ff3b30" stroke="#000" stroke-width="6" stroke-linejoin="round"/><rect x="45" y="36" width="10" height="28" fill="#fff"/><rect x="45" y="70" width="10" height="10" fill="#fff"/></svg></span><span>RUGI TAK GRAB!</span></div><div id="p6_3" class="pill"><span class="ic"><svg viewBox="0 0 100 100"><path d="M6 16 H20 L32 66 H80 L90 30 H24" fill="none" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 30 H90 L80 66 H32 Z" fill="#ff2e7e" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="38" cy="82" r="7" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="74" cy="82" r="7" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span>CHECK OUT TERUS</span></div></div>
+      <div id="linkpill"><div class="sub">TEKAN BEG KUNING</div></div>
+      <svg id="linkarr" viewBox="0 0 100 110"><path d="M35 6 H65 V58 H90 L50 104 L10 58 H35 Z" fill="#ffd400" stroke="#000" stroke-width="6" stroke-linejoin="round"/></svg>
+      <div id="cta" style="display:none">
+        <svg class="bagc" viewBox="0 0 100 100">
+          <path d="M18 34 H82 L88 92 H12 Z" fill="#ffd400" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M34 34 V26 Q34 12 50 12 Q66 12 66 26 V34" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="34" cy="46" r="4" fill="#000"/><circle cx="66" cy="46" r="4" fill="#000"/>
+        </svg>
+        <svg class="arr" viewBox="0 0 100 110"><path d="M35 6 H65 V58 H90 L50 104 L10 58 H35 Z" fill="#ffd400" stroke="#000" stroke-width="6" stroke-linejoin="round"/></svg>
+      </div>
+
+      <div id="captions"></div>
+
+      </div>
+    <script>
+      const CAPS = [];
+      const tl = gsap.timeline({ paused: true });
+
+      
+
+
+      // HOOK: visible on frame 1, impact + shake
+      tl.fromTo("#h1", { scale: 1.35 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 0);
+      tl.fromTo("#h2", { scale: 1.5 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.12);
+      [[1,-1],[-1,0.6],[0.8,1],[-0.6,-0.8],[0.4,0.5],[0,0]].forEach((p, i) => tl.to("#hook", { x: p[0]*14, y: p[1]*14, duration: 0.045, ease: "none" }, i*0.045));
+      tl.fromTo("#hsub", { x: -1100 }, { x: 0, duration: 0.35, ease: "power3.out" }, 3.80);
+      tl.to("#hsub", { scale: 1.05, duration: 0.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 4.25);
+      tl.to("#hook", { opacity: 0, scale: 0.9, duration: 0.15 }, 5.05);
+      tl.fromTo("#p0_0", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 5.80);
+      tl.to("#p0_0", { opacity: 0, scale: 0.7, duration: 0.12 }, 11.84);
+      tl.fromTo("#p0_1", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 9.26);
+      tl.to("#p0_1", { opacity: 0, scale: 0.7, duration: 0.12 }, 11.84);
+      tl.fromTo("#p1_0", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 11.92);
+      tl.to("#p1_0", { opacity: 0, scale: 0.7, duration: 0.12 }, 14.38);
+      tl.fromTo("#p2_0", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 14.46);
+      tl.to("#p2_0", { opacity: 0, scale: 0.7, duration: 0.12 }, 19.84);
+      tl.fromTo("#p2_1", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 15.40);
+      tl.to("#p2_1", { opacity: 0, scale: 0.7, duration: 0.12 }, 19.84);
+      tl.fromTo("#p2_2", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 17.32);
+      tl.to("#p2_2", { opacity: 0, scale: 0.7, duration: 0.12 }, 19.84);
+      tl.fromTo("#p3_0", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 19.92);
+      tl.to("#p3_0", { opacity: 0, scale: 0.7, duration: 0.12 }, 22.66);
+      tl.fromTo("#p4_0", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 22.74);
+      tl.to("#p4_0", { opacity: 0, scale: 0.7, duration: 0.12 }, 29.84);
+      tl.fromTo("#p4_1", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 24.20);
+      tl.to("#p4_1", { opacity: 0, scale: 0.7, duration: 0.12 }, 29.84);
+      tl.fromTo("#p4_2", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 24.70);
+      tl.to("#p4_2", { opacity: 0, scale: 0.7, duration: 0.12 }, 29.84);
+      tl.fromTo("#p4_3", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 25.46);
+      tl.to("#p4_3", { opacity: 0, scale: 0.7, duration: 0.12 }, 29.84);
+      tl.fromTo("#p4_4", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 27.06);
+      tl.to("#p4_4", { opacity: 0, scale: 0.7, duration: 0.12 }, 29.84);
+      tl.fromTo("#p5_0", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 29.92);
+      tl.to("#p5_0", { opacity: 0, scale: 0.7, duration: 0.12 }, 38.16);
+      tl.fromTo("#p5_1", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 31.60);
+      tl.to("#p5_1", { opacity: 0, scale: 0.7, duration: 0.12 }, 38.16);
+      tl.fromTo("#p5_2", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 33.72);
+      tl.to("#p5_2", { opacity: 0, scale: 0.7, duration: 0.12 }, 38.16);
+      tl.fromTo("#p5_3", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 35.52);
+      tl.to("#p5_3", { opacity: 0, scale: 0.7, duration: 0.12 }, 38.16);
+      tl.fromTo("#p6_0", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 38.24);
+      tl.to("#p6_0", { opacity: 0, scale: 0.7, duration: 0.12 }, 46.44);
+      tl.fromTo("#p6_1", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 39.56);
+      tl.to("#p6_1", { opacity: 0, scale: 0.7, duration: 0.12 }, 46.44);
+      tl.fromTo("#p6_2", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 40.40);
+      tl.to("#p6_2", { opacity: 0, scale: 0.7, duration: 0.12 }, 46.44);
+      tl.fromTo("#p6_3", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 43.24);
+      tl.to("#p6_3", { opacity: 0, scale: 0.7, duration: 0.12 }, 46.44);
+      tl.fromTo("#linkpill", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 41.60);
+      tl.fromTo("#linkarr", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.25 }, 41.80);
+      tl.to("#linkarr", { y: 30, duration: 0.3, yoyo: true, repeat: 7, ease: "sine.inOut" }, 42.05);
+      // CTA bag + bouncing arrow (51.10 "beg kuning kat bawah ni")
+      
+
+      // captions: 2-3 words, active word yellow, keywords neon green
+      const capRoot = document.getElementById("captions");
+      CAPS.forEach((g) => {
+        const div = document.createElement("div");
+        div.className = "cap";
+        g.w.forEach((w) => { const sp = document.createElement("span"); sp.textContent = w.t; if (w.k) sp.className = "k"; div.appendChild(sp); });
+        capRoot.appendChild(div);
+        tl.fromTo(div, { opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" }, g.s);
+        tl.set(div, { opacity: 0 }, g.e);
+        const spans = div.querySelectorAll("span");
+        g.w.forEach((w, i) => {
+          if (w.k) { tl.fromTo(spans[i], { scale: 1 }, { scale: 1.14, duration: 0.1, yoyo: true, repeat: 1 }, w.s); return; }
+          tl.set(spans[i], { color: "#ffd400" }, w.s);
+          const nx = i + 1 < g.w.length ? g.w[i + 1].s : g.e;
+          tl.set(spans[i], { color: "#ffffff" }, nx);
+        });
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
